@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacha Suite · Experiencias que inspiran</title>
+  <meta name="description" content="Pacha Suite - Reserva tu estancia en un hotel boutique de lujo. Habitaciones elegantes, piscina, spa y gastronomía de autor.">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================
+       NAVBAR
+       ============================================ -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand-custom" href="index.html">
+        <span class="brand-icon"><i class="fas fa-hotel"></i></span>
+        Pacha <span>Suite</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habitaciones">Habitaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item">
+            <a class="nav-link admin-link" href="index2.html" style="color: #C2410C !important; font-weight: 600;">
+              <i class="fas fa-user-shield"></i> Admin
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO con formulario de búsqueda
+       ============================================ -->
+  <section id="inicio" class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+    
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tagline">Hotel Pacha · 3 estrellas</span>
+        <h1 class="hero-title">Un refugio para el <em>alma viajera</em></h1>
+        <p class="hero-subtitle">Descubre la elegancia atemporal en cada rincón. Habitaciones cuidadosamente diseñadas, gastronomía de autor y un servicio que anticipa cada deseo.</p>
+      </div>
+      
+      <!-- Formulario tipo Booking -->
+      <form id="searchForm" class="booking-form" novalidate>
+        <div class="booking-form-grid">
+          <div class="booking-field">
+            <label><i class="fas fa-calendar-check"></i> Check-in</label>
+            <input type="date" id="checkIn" required>
+            <span class="error-message">Selecciona una fecha</span>
+          </div>
+          
+          <div class="booking-field">
+            <label><i class="fas fa-calendar-xmark"></i> Check-out</label>
+            <input type="date" id="checkOut" required>
+            <span class="error-message">Selecciona una fecha válida</span>
+          </div>
+          
+          <div class="booking-field">
+            <label><i class="fas fa-user"></i> Adultos</label>
+            <select id="adults" required>
+              <option value="1">1 adulto</option>
+              <option value="2" selected>2 adultos</option>
+              <option value="3">3 adultos</option>
+              <option value="4">4 adultos</option>
+            </select>
+            <span class="error-message">Requerido</span>
+          </div>
+          
+          <div class="booking-field">
+            <label><i class="fas fa-child"></i> Niños</label>
+            <select id="children" required>
+              <option value="0" selected>0 niños</option>
+              <option value="1">1 niño</option>
+              <option value="2">2 niños</option>
+              <option value="3">3 niños</option>
+            </select>
+            <span class="error-message">Requerido</span>
+          </div>
+          
+          <button type="submit" class="btn-primary-custom">
+            <i class="fas fa-search"></i> Buscar
+          </button>
+          
+          <div class="captcha-row">
+            <div class="captcha-box">
+              <input type="checkbox" id="captcha">
+              <label for="captcha"><i class="fas fa-shield-halved text-primary-custom me-1"></i> No soy un robot</label>
+            </div>
+            <small class="text-muted">
+              <i class="fas fa-lock me-1"></i> Tu información está protegida
+            </small>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICIOS
+       ============================================ -->
+  <section id="servicios" class="services-section section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Lo que ofrecemos</span>
+        <h2 class="section-title">Servicios de <em>ensueño</em></h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">Cada detalle pensado para convertir tu estancia en una experiencia memorable.</p>
+      </div>
+      
+      <!-- Carrusel con los 5 servicios reales de Pacha Suite -->
+      <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="row g-4 justify-content-center">
+              <div class="col-md-6 col-lg-4 col-xl">
+                <div class="service-card">
+                  <div class="service-icon"><i class="fas fa-wifi"></i></div>
+                  <h4>WiFi de alta velocidad</h4>
+                  <p><strong>Conectividad sin límites.</strong> Navega, trabaja o ve tus series favoritas con nuestra conexión ultrarrápida de fibra óptica. ¡Totalmente gratis!</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 col-xl">
+                <div class="service-card">
+                  <div class="service-icon"><i class="fas fa-mug-saucer"></i></div>
+                  <h4>Desayuno andino buffet</h4>
+                  <p><strong>Despierta con energía.</strong> Disfruta de un desayuno típico andino: jugos naturales, café orgánico, pan artesanal y productos de la región. ¡Incluido en tu reserva!</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 col-xl">
+                <div class="service-card">
+                  <div class="service-icon"><i class="fas fa-square-parking"></i></div>
+                  <h4>Cochera externa + vigilancia</h4>
+                  <p><strong>Tu vehículo seguro.</strong> Estacionamiento vigilado las 24 horas a solo pasos del hotel. Amplio, gratuito y con fácil acceso.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 col-xl">
+                <div class="service-card">
+                  <div class="service-icon"><i class="fas fa-tv"></i></div>
+                  <h4>Netflix + Smart TV 43"</h4>
+                  <p><strong>Entretenimiento ilimitado.</strong> Relájate viendo tus series y películas favoritas en nuestra Smart TV con Netflix y más plataformas incluidas.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4 col-xl">
+                <div class="service-card">
+                  <div class="service-icon"><i class="fas fa-bath"></i></div>
+                  <h4>Baño privado </h4>
+                  <p><strong>Comodidad absoluta.</strong> Disfruta de baño exclusivo por habitación, agua caliente permanente, secador de cabello y artículos de tocador de cortesía.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALERÍA con modal lightbox
+       ============================================ -->
+  <section id="habitaciones" class="section-padding">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">Nuestro hotel en imágenes</span>
+        <h2 class="section-title">Cada espacio, una <em>historia</em></h2>
+      </div>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop" alt="Hotel lobby">
+        </div>
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=2025&auto=format&fit=crop" alt="Habitación lujo">
+        </div>
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2070&auto=format&fit=crop" alt="Piscina">
+        </div>
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" alt="Spa">
+        </div>
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Restaurante">
+        </div>
+        <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070&auto=format&fit=crop" alt="Suite premium">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACTO
+       ============================================ -->
+  <section id="contacto" class="contact-section section-padding">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <span class="section-subtitle">Hablemos</span>
+          <h2 class="section-title">Estamos para <em>atenderte</em></h2>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom: 2.5rem;">¿Tienes preguntas o necesitas asistencia especial para tu estancia? Nuestro equipo estará encantado de ayudarte.</p>
+          
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <h5>Ubicación</h5>
+              <p>Av. del Mar 123, Miraflores<br>Lima, Perú</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h5>Teléfono</h5>
+              <p>(+51) 1 555-0100<br>Atención 24/7</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h5>Email</h5>
+              <p>reservas@pachasuite.com<br>info@pachasuite.com</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-7">
+          <form id="contactForm" class="contact-form">
+            <h3 style="color: white; font-family: var(--font-display); margin-bottom: 1.5rem;">Envíanos un mensaje</h3>
+            
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Nombre completo" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Correo electrónico" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="form-control" placeholder="Teléfono" required>
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Asunto" required>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control" rows="5" placeholder="Tu mensaje..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-custom">
+                  <i class="fas fa-paper-plane"></i> Enviar mensaje
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <!-- ============================================
+           MAPA
+           ⚠️ IMPORTANTE: NO pegues aquí URLs tipo https://maps.app.goo.gl/...
+           Esos son enlaces para COMPARTIR, no para INCRUSTAR.
+           Cómo obtener la URL correcta de embed:
+             1. Abre Google Maps (google.com/maps) en tu navegador
+             2. Busca tu ubicación exacta
+             3. Clic en botón "Compartir"
+             4. Selecciona la pestaña "Insertar un mapa"
+             5. Copia SOLO el valor del atributo src="..." del iframe
+             6. Pégalo aquí abajo
+           La URL correcta empieza con: https://www.google.com/maps/embed?pb=...
+           ============================================ -->
+      <div class="map-container mt-5">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d678.5206652187914!2d-70.02632584688217!3d-15.841237214883057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915d6994ad7c8213%3A0xcfcdfdc1a0d04c83!2sPacha%20Suite!5e0!3m2!1ses-419!2spe!4v1776385628936!5m2!1ses-419!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">Pacha <span>Suite</span></div>
+          <p>Un hotel boutique donde la elegancia clásica se encuentra con el confort moderno. Viviendo experiencias inolvidables desde 1985.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <h5>Explorar</h5>
+          <a href="#inicio">Inicio</a>
+          <a href="#habitaciones">Habitaciones</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <h5>Servicios</h5>
+          <a href="#">WiFi de alta velocidad</a>
+          <a href="#">Desayuno americano</a>
+          <a href="#">Conserjería 24h</a>
+          <a href="#">Parqueo cercano</a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <h5>Contacto</h5>
+          <p style="color: rgba(255,255,255,0.6); font-size: 0.925rem;">
+            <i class="fas fa-location-dot me-2 text-primary-custom"></i> Av. del Mar 123, Lima<br>
+            <i class="fas fa-phone me-2 text-primary-custom"></i> (+51) 1 555-0100<br>
+            <i class="fas fa-envelope me-2 text-primary-custom"></i> info@pachasuite.com
+          </p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        © 2026 Pacha Suite. Todos los derechos reservados. · Diseñado con <i class="fas fa-heart text-primary-custom mx-1"></i> para viajeros exigentes.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox para galería -->
+  <div class="modal fade lightbox-modal" id="lightboxModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-body">
+          <img id="lightboxImage" src="" alt="Vista ampliada">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script1.js"></script>
+</body>
+</html>

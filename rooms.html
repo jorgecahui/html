@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitaciones · Pacha Suite</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Spinner inicial -->
+  <div id="globalSpinner" class="spinner-overlay active">
+    <div class="hotel-spinner"></div>
+    <div class="spinner-text">Preparando tus opciones...</div>
+  </div>
+
+  <!-- ============================================
+       NAVBAR
+       ============================================ -->
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand-custom" href="index.html">
+        <span class="brand-icon"><i class="fas fa-hotel"></i></span>
+        Pacha <span>Suite</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Habitaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HEADER con resumen de búsqueda
+       ============================================ -->
+  <header class="rooms-header">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="section-subtitle" style="color: #FFD9A8;">Disponibilidad encontrada</span>
+          <h1>Encuentra tu habitación <em style="color: #FFB37A; font-style: italic;">ideal</em></h1>
+        </div>
+        <button id="editSearchBtn" class="btn-secondary-custom" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">
+          <i class="fas fa-pen-to-square"></i> Editar búsqueda
+        </button>
+      </div>
+      
+      <!-- Resumen de búsqueda -->
+      <div id="searchSummary" class="search-summary">
+        <!-- Se llena con JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       CONTENIDO PRINCIPAL
+       ============================================ -->
+  <section class="section-padding bg-cream">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Sidebar de filtros -->
+        <aside class="col-lg-3">
+          <div class="filters-sidebar">
+            <h4><i class="fas fa-sliders me-2 text-primary-custom"></i>Filtros</h4>
+            
+            <div class="filter-group">
+              <label>Tipo de habitación</label>
+              <select id="typeFilter">
+                <option value="all">Todos los tipos</option>
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label>Precio máximo por noche</label>
+              <input type="range" id="priceRange" min="100" max="800" value="800" step="20" class="form-range" style="accent-color: var(--color-primary);">
+              <div class="price-range-display">
+                <span>S/ 100</span>
+                <strong id="priceDisplay">S/ 800</strong>
+              </div>
+            </div>
+            
+            <div class="alert alert-warning small mt-4" style="background: var(--color-cream); border: 1px solid var(--color-beige-dark); color: var(--color-secondary);">
+              <i class="fas fa-lightbulb me-1 text-primary-custom"></i>
+              <strong>Tip:</strong> Las habitaciones mostradas son compatibles con el número de huéspedes de tu búsqueda.
+            </div>
+          </div>
+        </aside>
+        
+        <!-- Listado de habitaciones -->
+        <div class="col-lg-9">
+          <div id="roomsList">
+            <!-- Se llena con JS -->
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="footer-brand">Pacha <span>Suite</span></div>
+          <p>Un hotel boutique donde la elegancia clásica se encuentra con el confort moderno.</p>
+        </div>
+        <div class="col-lg-6 text-lg-end">
+          <div class="social-icons justify-content-lg-end">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Pacha Suite. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Modal: sin habitaciones disponibles -->
+  <div class="modal fade" id="noRoomsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border: none; border-radius: var(--radius-lg); overflow: hidden;">
+        <div class="modal-body text-center p-5">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: #FEF2F2; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <i class="fas fa-bed" style="font-size: 2rem; color: var(--color-error);"></i>
+          </div>
+          <h3 style="font-family: var(--font-display); color: var(--color-secondary-dark);">Lo sentimos</h3>
+          <p class="text-muted mb-4">No tenemos habitaciones disponibles que coincidan con tus criterios de búsqueda. Por favor, intenta modificar tus fechas o el número de huéspedes.</p>
+          <button type="button" class="btn-primary-custom" data-bs-dismiss="modal">
+            <i class="fas fa-arrow-left"></i> Modificar búsqueda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script1.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Pacha Suite · Gestión Hotelera 5★</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LOGIN
+════════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="logo-box" style="justify-content:center;margin-bottom:28px;width:100%">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Pacha Suite</span>
+    </div>
+    <div style="text-align:center;color:var(--ps-muted);margin-bottom:28px;">Inicio de Sesión</div>
+    <div class="form-group"><label class="form-label">Usuario</label><input class="form-input" id="login-user" value="admin"></div>
+    <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" id="login-pass" type="password"></div>
+    <button class="login-btn" onclick="doLogin()">Ingresar al panel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     APP
+════════════════════════════════════════════════════════════ -->
+<div class="app" id="app" style="display:none">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-box"><span class="logo-icon">⬡</span><span class="logo-text">Pacha Suite</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active"  onclick="goTo('dashboard')">   <span class="nav-icon">⊞</span> Dashboard</div>
+      <div class="nav-item"         onclick="goTo('reservas')">    <span class="nav-icon">◫</span> Reservas</div>
+      <div class="nav-item"         onclick="goTo('huespedes')">   <span class="nav-icon">≡</span> Huéspedes</div>
+      <div class="nav-item"         onclick="goTo('habitaciones')"><span class="nav-icon">🛏</span> Habitaciones</div>
+      <div class="nav-item"         onclick="goTo('amenidades')">  <span class="nav-icon">◈</span> Amenidades</div>
+      <div class="nav-item"         onclick="goTo('reportes')">    <span class="nav-icon">📊</span> Reportes Excel</div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"         onclick="goTo('ajustes')">     <span class="nav-icon">⚙</span> Ajustes</div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="nav-item" onclick="cerrarSesion()"><span class="nav-icon">←</span> Cerrar sesión</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="showModal('modal-nueva')">+ Nueva Reserva</button>
+        <div class="avatar" onclick="cerrarSesion()">👤</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ════════ DASHBOARD ════════ -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-breadcrumb">Panel principal</div>
+            <div class="page-title">Dashboard</div>
+          </div>
+          <div class="filter-group">
+            <select class="form-select" id="dashboardStatusFilter" style="width:170px" onchange="filtrarEstadoDashboard()">
+              <option value="todos">Todos los estados</option>
+              <option value="libre">🟢 Libre</option>
+              <option value="pendiente">🟠 Pendiente</option>
+              <option value="ocupada">🟡 Ocupada</option>
+              <option value="mantenimiento">🔴 Mantenimiento</option>
+            </select>
+            <select class="form-select" id="dashboardRoomFilter" style="width:180px" onchange="filtrarDashboard()">
+              <option value="todas">Todos los tipos</option>
+              <option value="simple">Simple ($60)</option>
+              <option value="matrimonial">Matrimonial ($90)</option>
+              <option value="doble">Doble ($90)</option>
+              <option value="triple">Triple ($140)</option>
+              <option value="cuadruple">Cuádruple ($160)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pills resumen de estados — clickeables -->
+        <div id="dash-status-summary" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"></div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total reservas</div><div class="stat-value" id="stat-total">0</div><div class="stat-sub">Registradas</div></div>
+          <div class="stat-card"><div class="stat-label">Confirmadas</div><div class="stat-value" id="stat-confirmadas">0</div><div class="stat-sub">Activas</div></div>
+          <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-value" id="stat-pendientes">0</div><div class="stat-sub">Por confirmar</div></div>
+          <div class="stat-card"><div class="stat-label">Ingresos</div><div class="stat-value" id="stat-ingresos">$0</div><div class="stat-sub">Total generado</div></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <span>📋 Estado de habitaciones</span>
+            <button class="btn btn-outline btn-sm" onclick="exportarHabitacionesExcel()">📥 Exportar a Excel</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nº</th><th>Tipo</th><th>Estado</th><th>Precio</th>
+                  <th>📶 Internet</th><th>🍽️ Buffet</th><th>📺 Cable</th><th>🚿 Baño</th><th>🅿️ Cochera</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="habitaciones-tbody-dash"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header"><span>Actividad reciente</span></div>
+          <div class="table-container">
+            <table>
+              <thead><tr><th>Cliente</th><th>Habitación</th><th>Check-in</th><th>Estado</th><th>Pago</th></tr></thead>
+              <tbody id="actividad-reciente-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- /dashboard -->
+
+      <!-- ════════ RESERVAS ════════ -->
+      <div class="page" id="page-reservas">
+        <div class="page-header">
+          <div><div class="page-breadcrumb">Gestión</div><div class="page-title">Reservas</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <span>Todas las reservas</span>
+            <button class="btn btn-outline btn-sm" onclick="exportarReservasExcel()">📋 Exportar reservas</button>
+          </div>
+          <div class="table-container">
+            <table style="min-width:1100px">
+              <thead><tr><th>Cliente</th><th>DNI</th><th>Habitación</th><th>Check-in</th><th>Check-out</th><th>Estado</th><th>Pago</th><th>Acompañantes</th><th>Acciones</th></tr></thead>
+              <tbody id="reservas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ HUÉSPEDES ════════ -->
+      <div class="page" id="page-huespedes">
+        <div class="page-header">
+          <div><div class="page-breadcrumb">Gestión</div><div class="page-title">Huéspedes</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><span>Lista de huéspedes (Titulares + acompañantes)</span></div>
+          <div class="table-container">
+            <table style="min-width:1000px">
+              <thead><tr><th>Nombre</th><th>Apellido</th><th>DNI</th><th>Edad</th><th>Sexo</th><th>Teléfono</th><th>Email</th><th>Acompañantes</th></tr></thead>
+              <tbody id="huespedes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ HABITACIONES — gestión operativa ════════ -->
+      <!--
+        PROPÓSITO: inventario de habitaciones.
+        Acciones: editar nombre, precio y estado.
+        Los servicios incluidos se gestionan en "Amenidades".
+        El botón "Gestionar servicios →" navega allí directamente.
+      -->
+      <div class="page" id="page-habitaciones">
+        <div class="page-header">
+          <div>
+            <div class="page-breadcrumb">Inventario</div>
+            <div class="page-title">Habitaciones</div>
+          </div>
+        </div>
+        <div class="rooms-grid" id="roomsContainer"></div>
+      </div>
+
+      <!-- ════════ AMENIDADES — matriz de servicios ════════ -->
+      <!--
+        PROPÓSITO: gestionar qué servicios incluye cada habitación.
+        Acciones: toggles directos por celda, sin modal.
+        El precio y estado se editan en "Habitaciones".
+      -->
+      <div class="page" id="page-amenidades">
+        <div class="page-header">
+          <div>
+            <div class="page-breadcrumb">Servicios</div>
+            <div class="page-title">Amenidades por Habitación</div>
+          </div>
+        </div>
+
+        <!-- Nota explicativa del propósito de esta sección -->
+        <div class="amenidades-info">
+          <span style="font-size:18px">◈</span>
+          <div>
+            <strong>Gestión de servicios incluidos.</strong>
+            Activa o desactiva cada amenidad directamente con el interruptor.
+            Para editar precio o estado de la habitación, ve a
+            <span style="color:var(--ps-orange);cursor:pointer;font-weight:600" onclick="goTo('habitaciones')">Habitaciones →</span>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header"><span>Servicios activos por habitación</span></div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Habitación</th>
+                  <th style="text-align:center">📶<br>Internet</th>
+                  <th style="text-align:center">🍽️<br>Buffet Andino</th>
+                  <th style="text-align:center">📺<br>Cable/Netflix</th>
+                  <th style="text-align:center">🚿<br>Baño privado</th>
+                  <th style="text-align:center">🅿️<br>Cochera ext.</th>
+                  <th style="text-align:center">Activos</th>
+                </tr>
+              </thead>
+              <tbody id="amenidades-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ REPORTES ════════ -->
+      <div class="page" id="page-reportes">
+        <div class="page-header">
+          <div><div class="page-breadcrumb">Análisis</div><div class="page-title">Reportes a Excel</div></div>
+        </div>
+        <div class="export-bar">
+          <button class="btn btn-excel"   onclick="exportarReporteCompleto()">📊 Exportar reporte completo</button>
+          <button class="btn btn-outline" onclick="exportarReservasExcel()">📋 Exportar reservas</button>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><span>Resumen de reservas</span></div>
+          <div class="table-container">
+            <table><thead><tr><th>Cliente</th><th>Habitación</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Pago</th></tr></thead>
+            <tbody id="reporte-tbody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════ AJUSTES ════════ -->
+      <div class="page" id="page-ajustes">
+        <div class="page-header">
+          <div><div class="page-breadcrumb">Sistema</div><div class="page-title">Ajustes</div></div>
+        </div>
+        <div class="table-card" style="padding:24px">
+          <div class="form-group">
+            <label class="form-label">Nombre del hotel</label>
+            <input class="form-input" id="hotel-name" value="Pacha Suite">
+          </div>
+          <button class="btn btn-primary" style="margin-bottom:16px;background:#2d7a4a;" onclick="sincronizarConSistemaPublico()">
+                  🔄 Sincronizar con sitio web público
+          </button>
+          <button class="btn btn-primary" onclick="guardarAjustes()">Guardar cambios</button>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: NUEVA RESERVA
+════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal-nueva">
+  <div class="modal">
+    <div class="modal-title">Nueva Reserva <button class="modal-close" onclick="closeModal('modal-nueva')">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tabmodal="tab-titular">👤 Titular</button>
+      <button class="modal-tab" data-tabmodal="tab-acompanantes">👥 Acompañantes (hasta 5)</button>
+    </div>
+    <div id="tab-titular" class="tab-pane-modal active-pane">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">NOMBRE</label><input class="form-input" id="titular_nombre" placeholder="Ej. Mariana"></div>
+        <div class="form-group"><label class="form-label">APELLIDO</label><input class="form-input" id="titular_apellido" placeholder="MAMANI"></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">DNI / PASAPORTE</label><input class="form-input" id="titular_dni" placeholder="Número de documento"></div>
+        <div class="form-group"><label class="form-label">EDAD</label><input class="form-input" id="titular_edad" placeholder="Ej. 32 años"></div>
+        <div class="form-group"><label class="form-label">SEXO</label>
+          <select class="form-select" id="titular_sexo">
+            <option value="">Seleccionar</option><option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option><option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">EMAIL</label><input class="form-input" id="titular_email" placeholder="email@ejemplo.com"></div>
+        <div class="form-group"><label class="form-label">TELÉFONO</label><input class="form-input" id="titular_telefono" placeholder="+51 987654321"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">HABITACIÓN</label><select class="form-select" id="select_habitacion"></select></div>
+        <div class="form-group"><label class="form-label">ESTADO</label>
+          <select class="form-select" id="reserva_estado"><option value="confirmada">Confirmada</option><option value="pendiente">Pendiente</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">CHECK-IN</label><input class="form-input" id="checkin_date" placeholder="09 abr 2026"></div>
+        <div class="form-group"><label class="form-label">CHECK-OUT</label><input class="form-input" id="checkout_date" placeholder="12 abr 2026"></div>
+      </div>
+      <div class="form-group"><label class="form-label">PAGO</label>
+        <select class="form-select" id="reserva_pago">
+          <option value="COMPLETO">Completo</option><option value="PENDIENTE">Pendiente</option><option value="MITAD">Mitad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">NÚMERO DE ACOMPAÑANTES (0-5)</label>
+        <input type="number" class="form-input" id="num_acompanantes" min="0" max="5" value="0" onchange="generarFormularioAcompanantes()">
+      </div>
+    </div>
+    <div id="tab-acompanantes" class="tab-pane-modal">
+      <div class="security-note"><strong>🔐 Seguridad reforzada</strong> — Registro de acompañantes para mayor control.</div>
+      <div id="acompanantes-container"></div>
+    </div>
+    <div class="terms-checkbox" onclick="toggleTermsCheckbox()">
+      <input type="checkbox" id="terms_checkbox" onclick="event.stopPropagation()">
+      <label for="terms_checkbox">✅ Acepto los <a href="#" onclick="event.preventDefault()">términos y condiciones</a> y confirmo que los datos son correctos.</label>
+    </div>
+    <div id="terms_error" class="terms-error">⚠️ Debes aceptar los términos y condiciones para continuar.</div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-nueva')">Cancelar</button>
+      <button class="btn btn-success" onclick="guardarReservaCompleta()">✓ Crear Reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: EDITAR HABITACIÓN (solo precio / estado / nombre)
+     Las amenidades/servicios se gestionan en la sección
+     "Amenidades" directamente con toggles, sin modal.
+════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal-editar-hab">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-title">
+      ✎ Editar habitación — <span id="modal-room-num"></span>
+      <button class="modal-close" onclick="closeModal('modal-editar-hab')">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nombre / Tipo</label>
+      <input class="form-input" id="edit-room-name">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Precio base ($)</label>
+        <input class="form-input" id="edit-room-price" type="number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Estado</label>
+        <select class="form-select" id="edit-room-status">
+          <option value="libre">Libre</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="ocupada">Ocupada</option>
+          <option value="mantenimiento">Mantenimiento</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Recordatorio: amenidades se editan en otra sección -->
+    <div style="background:#fff8f2;border:1px solid #f0d9c8;border-radius:10px;padding:12px 14px;font-size:12px;color:var(--ps-muted);margin-bottom:16px">
+      ◈ Para activar o desactivar servicios (Internet, Buffet, Cable…) ve a la sección
+      <span style="color:var(--ps-orange);cursor:pointer;font-weight:600"
+        onclick="closeModal('modal-editar-hab');irAServiciosHabitacion(document.getElementById('modal-room-num').innerText.split('·')[0].trim())">
+        Amenidades →
+      </span>
+    </div>
+
+    <input type="hidden" id="edit-room-idx">
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-editar-hab')">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarCambiosHabitacion()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: DETALLE RESERVA
+════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal-detail">
+  <div class="modal">
+    <div class="modal-title">Detalle de Reserva <button class="modal-close" onclick="closeModal('modal-detail')">✕</button></div>
+    <div id="detalle-content"></div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('modal-detail')">Cerrar</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODAL: CONFIRMAR ELIMINAR
+════════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="modal-confirm">
+  <div class="modal" style="width:380px">
+    <div class="modal-title">Eliminar reserva</div>
+    <p>¿Estás seguro de eliminar esta reserva?</p>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-confirm')">Cancelar</button>
+      <button class="btn btn-danger"  onclick="confirmarEliminarReserva()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app1.js"></script>
+</body>
+</html>
